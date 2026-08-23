@@ -106,6 +106,7 @@ const dom = {
   sliceControlPanel: document.querySelector(".slice-control-panel"),
   recipePanel: document.getElementById("recipePanel"),
   builderGrid: document.getElementById("builderGrid"),
+  ingredientSearch: document.getElementById("ingredientSearch"),
   prepPlanCard: document.getElementById("prepPlanCard"),
   mobileSproutCoach: document.getElementById("mobileSproutCoach"),
   mobileSproutAvatar: document.getElementById("mobileSproutAvatar"),
@@ -174,6 +175,7 @@ sproutExpressions.sad.src = "assets/images/sprout/sprout-sad.png";
 
 const kitchenBoardImage = new Image();
 const kitchenBoardImageCandidates = [
+  "assets/images/cooking-board-transparent.png",
   "assets/images/sprout/cooking-board.png",
   "assets/images/cooking-board.png",
   "assets/images/washoku-plus-app-image.png"
@@ -1303,6 +1305,7 @@ function setStation(station) {
   document.querySelectorAll(".station-pill").forEach((pill) => {
     pill.classList.toggle("is-active", pill.dataset.station === station);
   });
+  syncIngredientBrowser();
 }
 
 function colorForItem(item) {
@@ -2350,6 +2353,33 @@ function bindStationButtons() {
 
   document.querySelectorAll(".station-pill").forEach((pill) => {
     pill.addEventListener("click", () => setStation(pill.dataset.station));
+  });
+
+  document.querySelectorAll("[data-ingredient-group]").forEach((tab) => {
+    tab.addEventListener("click", () => setStation(tab.dataset.ingredientGroup));
+  });
+
+  dom.ingredientSearch?.addEventListener("input", filterIngredientButtons);
+  syncIngredientBrowser();
+}
+
+function syncIngredientBrowser() {
+  document.querySelectorAll("[data-ingredient-panel]").forEach((panel) => {
+    panel.hidden = panel.dataset.ingredientPanel !== state.activeStation;
+  });
+  document.querySelectorAll("[data-ingredient-group]").forEach((tab) => {
+    const active = tab.dataset.ingredientGroup === state.activeStation;
+    tab.classList.toggle("is-active", active);
+    tab.setAttribute("aria-current", active ? "true" : "false");
+  });
+  filterIngredientButtons();
+}
+
+function filterIngredientButtons() {
+  const query = (dom.ingredientSearch?.value || "").trim().toLocaleLowerCase();
+  document.querySelectorAll(".item-btn").forEach((button) => {
+    const item = getById(button.dataset.group, button.dataset.id);
+    button.hidden = Boolean(query) && !item?.name.toLocaleLowerCase().includes(query);
   });
 }
 

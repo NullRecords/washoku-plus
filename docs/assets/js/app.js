@@ -94,6 +94,123 @@ const syncPaths = {
 	}
 };
 
+// D1 is the canonical public recipe source. Checked-in JSON and the last-known-good
+// browser cache keep the website usable if the Worker is temporarily unavailable.
+const recipeApiBase = "https://washoku-plus-recipe-api.nullrecords.workers.dev";
+const recipeCacheKey = "washokuPlus.canonicalRecipeMenu.v1";
+
+async function loadCanonicalRecipeMeals(fallbackPayload) {
+	if (!recipeApiBase) return { data: fallbackPayload, source: "static" };
+	try {
+		const summaries = [];
+		let cursor = null;
+		do {
+			const url = new URL(`${recipeApiBase}/api/v1/recipes`);
+			url.searchParams.set("limit", "100");
+			if (cursor) url.searchParams.set("cursor", cursor);
+			const response = await fetch(url, { headers: { Accept: "application/json" } });
+			if (!response.ok) throw new Error(`recipe API list failed: ${response.status}`);
+			const page = await response.json();
+			if (page.schemaVersion !== 1 || !Array.isArray(page.recipes)) throw new Error("unsupported recipe API response");
+			summaries.push(...page.recipes);
+			cursor = page.nextCursor || null;
+		} while (cursor);
+
+		const details = [];
+		for (let index = 0; index < summaries.length; index += 8) {
+			const batch = await Promise.all(summaries.slice(index, index + 8).map(async (summary) => {
+				const response = await fetch(`${recipeApiBase}/api/v1/recipes/${encodeURIComponent(summary.id)}`, {
+					headers: { Accept: "application/json" }
+				});
+				if (!response.ok) throw new Error(`recipe API detail failed: ${response.status}`);
+				return response.json();
+			}));
+			details.push(...batch);
+		}
+
+		let mediaRegistry = {};
+		let recipeDrafts = {};
+		try {
+			const [mediaResponse, draftsResponse] = await Promise.all([
+				fetch("assets/data/recipe-media.json", { cache: "no-store" }),
+				fetch("assets/data/recipe-drafts.json", { cache: "no-store" })
+			]);
+			if (mediaResponse.ok) mediaRegistry = await mediaResponse.json();
+			if (draftsResponse.ok) recipeDrafts = await draftsResponse.json();
+		} catch (mediaError) {
+			console.warn("Bundled recipe media registry unavailable:", mediaError);
+		}
+		const data = { ...fallbackPayload, meals: details.map((recipe) => canonicalRecipeToWebsiteMeal(
+			applyBundledRecipeDraft(recipe, recipeDrafts[recipe.id]), mediaRegistry
+		)) };
+		localStorage.setItem(recipeCacheKey, JSON.stringify(data));
+		return { source: "d1", data };
+	} catch (error) {
+		console.warn("Canonical recipe API unavailable; using local content cache:", error);
+		try {
+			const cached = JSON.parse(localStorage.getItem(recipeCacheKey) || "null");
+			if (cached && Array.isArray(cached.meals) && cached.meals.length) return { source: "cache", data: cached };
+		} catch (cacheError) {
+			console.warn("Canonical recipe cache could not be read:", cacheError);
+		}
+		return { source: "static", data: fallbackPayload };
+	}
+}
+
+function applyBundledRecipeDraft(recipe, draft) {
+	if (!draft) return recipe;
+	const ingredients = (recipe.ingredients || []).map((ingredient, index) => ({
+		...ingredient,
+		displayName: draft.ingredients?.[index]?.displayName || ingredient.displayName,
+		displayQuantity: draft.ingredients?.[index]?.displayQuantity || ingredient.displayQuantity,
+		preparation: draft.ingredients?.[index]?.preparation || ingredient.preparation,
+		notes: draft.ingredients?.[index]?.notes || ingredient.notes
+	}));
+	return { ...recipe, ingredients, steps: draft.steps?.length ? draft.steps : recipe.steps };
+}
+
+function canonicalRecipeToWebsiteMeal(recipe, mediaRegistry = {}) {
+	const ingredients = Array.isArray(recipe.ingredients) ? recipe.ingredients : [];
+	const byCategory = (category) => ingredients
+		.filter((item) => item.category === category)
+		.map((item) => item.displayName || item.canonicalName)
+		.filter(Boolean);
+	return {
+		id: recipe.id,
+		name: recipe.name,
+		category: recipe.mealType === "Breakfast" ? "breakfast" : "bowls",
+		cuisine: recipe.cuisine,
+		mealType: recipe.mealType,
+		isVegetarian: Boolean(recipe.isVegetarian),
+		isPescatarian: Boolean(recipe.isPescatarian),
+		protein: byCategory("Protein").join(", "),
+		plants: [...byCategory("Vegetable"), ...byCategory("Fruit")],
+		smartStarch: byCategory("Smart starch").join(", "),
+		flavor: [...byCategory("Sauce/flavor"), ...byCategory("Fermented/bright")].join(", "),
+		prepMinutes: recipe.prepTimeMinutes,
+		estimatedCalories: recipe.nutrition?.calories,
+		estimatedProteinG: recipe.nutrition?.proteinGrams,
+		allergens: Array.from(new Set(ingredients.flatMap((item) => item.commonAllergens || []))),
+		wheatWarning: (recipe.warnings || []).join(" "),
+		nutWarning: "",
+		alternatives: "",
+		tags: recipe.tags || [],
+		mapsSearchTerms: recipe.searchTerms || [],
+		ingredients: ingredients.map((item) => ({
+			name: item.displayName || item.canonicalName,
+			quantity: item.displayQuantity || "",
+			preparation: item.preparation || "",
+			category: item.category
+		})),
+		cookingInstructions: recipe.steps || [],
+		portionNote: "Nutrition is an estimate and may vary by ingredients and portion.",
+		image: (() => {
+			const media = recipe.media?.find((item) => item.role === "hero");
+			return media?.storage_key || media?.storageKey || mediaRegistry[recipe.id]?.image || "";
+		})()
+	};
+}
+
 const regionLabelById = {
 	global: "Global",
 	"north-america": "North America",
@@ -1230,12 +1347,13 @@ async function loadMenuData() {
 			loadManagedJson(syncPaths.menu),
 			loadDishConfig()
 		]);
-		const payload = menuPayload.data;
+		const canonicalMenu = await loadCanonicalRecipeMeals(menuPayload.data);
+		const payload = canonicalMenu.data;
 		if (!payload || !Array.isArray(payload.meals) || !Array.isArray(payload.categories)) {
 			throw new Error("menu payload missing meals/categories arrays");
 		}
 		appState.dishConfig = dishConfig;
-		appState.syncSource = menuPayload.source;
+		appState.syncSource = canonicalMenu.source === "d1" ? "d1" : menuPayload.source;
 		applyDishImages(payload, dishConfig);
 		appState.menuData = payload;
 

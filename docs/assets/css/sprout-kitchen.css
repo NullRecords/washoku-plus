@@ -364,8 +364,61 @@
 
 .builder-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.8rem;
+}
+
+.ingredient-browser {
+  position: sticky;
+  top: 0.5rem;
+  z-index: 18;
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.55rem;
+  border: 1px solid var(--game-line);
+  border-radius: 14px;
+  background: rgba(255, 253, 248, 0.96);
+  box-shadow: 0 8px 22px rgba(28, 45, 33, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.ingredient-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.35rem;
+}
+
+.ingredient-tab {
+  min-height: 40px;
+  border: 1px solid var(--game-line);
+  border-radius: 999px;
+  color: var(--game-muted);
+  background: #fff;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.ingredient-tab.is-active {
+  border-color: rgba(29, 107, 70, 0.45);
+  color: #fff;
+  background: var(--game-accent);
+}
+
+.ingredient-search input {
+  width: 100%;
+  min-height: 42px;
+  border: 1px solid var(--game-line);
+  border-radius: 10px;
+  padding: 0 0.7rem;
+  color: var(--game-ink);
+  background: #fff;
+  font: inherit;
+}
+
+.slot[hidden],
+.item-btn[hidden] {
+  display: none !important;
 }
 
 .slot h3 {
@@ -408,8 +461,17 @@
 }
 
 .recipe-title-row {
+  position: sticky;
+  top: 0.5rem;
+  z-index: 19;
   display: flex;
   gap: 0.5rem;
+  padding: 0.55rem;
+  border: 1px solid var(--game-line);
+  border-radius: 14px;
+  background: rgba(255, 253, 248, 0.97);
+  box-shadow: 0 8px 22px rgba(28, 45, 33, 0.1);
+  backdrop-filter: blur(10px);
 }
 
 .recipe-title-row input {
@@ -786,6 +848,10 @@
 
   .builder-grid {
     grid-template-columns: 1fr;
+  }
+
+  .ingredient-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .item-grid {

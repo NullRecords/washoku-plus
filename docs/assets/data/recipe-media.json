@@ -1,0 +1,82 @@
+{
+  "recipe_chicken-cabbage-ginger-bowl": {
+    "asset": "recipe-chicken-cabbage-ginger-bowl",
+    "image": "assets/images/recipe-generated/chicken-cabbage-ginger-bowl.png"
+  },
+  "recipe_chicken-burger-lettuce-plate": {
+    "asset": "recipe-chicken-burger-lettuce-plate",
+    "image": "assets/images/recipe-generated/chicken-burger-lettuce-plate.png"
+  },
+  "recipe_black-bean-quinoa-avocado-bowl": {
+    "asset": "recipe-black-bean-quinoa-avocado-bowl",
+    "image": "assets/images/recipe-generated/black-bean-quinoa-avocado-bowl.png"
+  },
+  "recipe_beef-lettuce-wraps-with-tamari-ginger-sauce": {
+    "asset": "recipe-beef-lettuce-wraps-with-tamari-ginger-sauce",
+    "image": "assets/images/recipe-generated/beef-lettuce-wraps-with-tamari-ginger-sauce.png"
+  },
+  "recipe_beef-bean-chili-bowl": {
+    "asset": "recipe-beef-bean-chili-bowl",
+    "image": "assets/images/recipe-generated/beef-bean-chili-bowl.png"
+  },
+  "recipe_bean-and-sweet-potato-bowl": {
+    "asset": "recipe-bean-and-sweet-potato-bowl",
+    "image": "assets/images/recipe-generated/bean-and-sweet-potato-bowl.png"
+  },
+  "recipe_beef-lettuce-wrap-rice-plate": {
+    "asset": "recipe-beef-lettuce-wrap-rice-plate",
+    "image": "assets/images/recipe-generated/beef-lettuce-wrap-rice-plate.png"
+  },
+  "recipe_beef-lettuce-tamari-wraps-with-rice": {
+    "asset": "recipe-beef-lettuce-tamari-wraps-with-rice",
+    "image": "assets/images/recipe-generated/beef-lettuce-tamari-wraps-with-rice.png"
+  },
+  "recipe_bean-sweet-potato-bowl": {
+    "asset": "recipe-bean-sweet-potato-bowl",
+    "image": "assets/images/recipe-generated/bean-sweet-potato-bowl.png"
+  },
+  "recipe_beef-rice-noodle-salad": {
+    "asset": "recipe-beef-rice-noodle-salad",
+    "image": "assets/images/recipe-generated/beef-rice-noodle-salad.png"
+  },
+  "recipe_beef-zucchini-rice-bowl": {
+    "asset": "recipe-beef-zucchini-rice-bowl",
+    "image": "assets/images/recipe-generated/beef-zucchini-rice-bowl.png"
+  },
+  "recipe_bibimbap-style-egg-rice-bowl": {
+    "asset": "recipe-bibimbap-style-egg-rice-bowl",
+    "image": "assets/images/recipe-generated/bibimbap-style-egg-rice-bowl.png"
+  },
+  "recipe_bibimbap-style-rice-bowl-with-egg-and-vegetables": {
+    "asset": "recipe-bibimbap-style-rice-bowl-with-egg-and-vegetables",
+    "image": "assets/images/recipe-generated/bibimbap-style-rice-bowl-with-egg-and-vegetables.png"
+  },
+  "recipe_certified-buckwheat-soba-tofu-bowl": {
+    "asset": "recipe-certified-buckwheat-soba-tofu-bowl",
+    "image": "assets/images/recipe-generated/certified-buckwheat-soba-tofu-bowl.png"
+  },
+  "recipe_certified-buckwheat-soba-bowl-with-tofu-and-vegetables": {
+    "asset": "recipe-certified-buckwheat-soba-bowl-with-tofu-and-vegetables",
+    "image": "assets/images/recipe-generated/certified-buckwheat-soba-bowl-with-tofu-and-vegetables.png"
+  },
+  "recipe_carne-asada-quinoa-bowl": {
+    "asset": "recipe-carne-asada-quinoa-bowl",
+    "image": "assets/images/recipe-generated/carne-asada-quinoa-bowl.png"
+  },
+  "recipe_breakfast-migas-style-corn-bowl": {
+    "asset": "recipe-breakfast-migas-style-corn-bowl",
+    "image": "assets/images/recipe-generated/breakfast-migas-style-corn-bowl.png"
+  },
+  "recipe_white-bean-tuna-salad-plate": {
+    "asset": "recipe-white-bean-tuna-salad-plate",
+    "image": "assets/images/recipe-generated/white-bean-tuna-salad-plate.png"
+  },
+  "recipe_white-bean-tomato-rice-bowl": {
+    "asset": "recipe-white-bean-tomato-rice-bowl",
+    "image": "assets/images/recipe-generated/white-bean-tomato-rice-bowl.png"
+  },
+  "recipe_white-bean-tuna-salad": {
+    "asset": "recipe-white-bean-tuna-salad",
+    "image": "assets/images/recipe-generated/white-bean-tuna-salad.png"
+  }
+}
