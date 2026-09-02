@@ -75,6 +75,42 @@
     "asset": "recipe-white-bean-tomato-rice-bowl",
     "image": "assets/images/recipe-generated/white-bean-tomato-rice-bowl.png"
   },
+  "recipe_chicken-shoyu-ramen": {
+    "asset": "recipe-chicken-shoyu-ramen",
+    "image": "assets/images/recipe-generated/chicken-shoyu-ramen.png"
+  },
+  "recipe_beef-udon-stir-fry": {
+    "asset": "recipe-beef-udon-stir-fry",
+    "image": "assets/images/recipe-generated/beef-udon-stir-fry.png"
+  },
+  "recipe_salmon-soba-noodle-bowl": {
+    "asset": "recipe-salmon-soba-noodle-bowl",
+    "image": "assets/images/recipe-generated/salmon-soba-noodle-bowl.png"
+  },
+  "recipe_mediterranean-chicken-pita": {
+    "asset": "recipe-mediterranean-chicken-pita",
+    "image": "assets/images/recipe-generated/mediterranean-chicken-pita.png"
+  },
+  "recipe_tomato-basil-chicken-pasta": {
+    "asset": "recipe-tomato-basil-chicken-pasta",
+    "image": "assets/images/recipe-generated/tomato-basil-chicken-pasta.png"
+  },
+  "recipe_turkey-avocado-sandwich": {
+    "asset": "recipe-turkey-avocado-sandwich",
+    "image": "assets/images/recipe-generated/turkey-avocado-sandwich.png"
+  },
+  "recipe_egg-and-avocado-toast": {
+    "asset": "recipe-egg-and-avocado-toast",
+    "image": "assets/images/recipe-generated/egg-and-avocado-toast.png"
+  },
+  "recipe_chicken-burger-on-a-whole-wheat-bun": {
+    "asset": "recipe-chicken-burger-on-a-whole-wheat-bun",
+    "image": "assets/images/recipe-generated/chicken-burger-on-a-whole-wheat-bun.png"
+  },
+  "recipe_korean-beef-wheat-noodle-bowl": {
+    "asset": "recipe-korean-beef-wheat-noodle-bowl",
+    "image": "assets/images/recipe-generated/korean-beef-wheat-noodle-bowl.png"
+  },
   "recipe_white-bean-tuna-salad": {
     "asset": "recipe-white-bean-tuna-salad",
     "image": "assets/images/recipe-generated/white-bean-tuna-salad.png"
