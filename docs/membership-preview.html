@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Washoku Plus membership preview</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+<header class="site-header"><nav class="nav shell"><a class="brand" href="index.html"><span class="logo-dot"></span><span>Washoku <strong>Plus</strong></span></a></nav></header>
+<main class="section shell">
+<article class="waitlist-card" style="max-width:860px;margin:auto;text-align:left">
+  <p>Membership test preview</p>
+  <h1>Plan your week. Shop from one list.</h1>
+  <p>Browse free recipes, or preview the membership for weekly planning, saved preferences, and grocery lists.</p>
+  <h2>Free recipes</h2>
+  <div id="recipes" aria-live="polite">Loading recipes…</div>
+  <h2>Sample dinner plan</h2>
+  <ul>
+    <li>Monday: Chicken Cabbage Ginger Bowl</li>
+    <li>Wednesday: Black Bean Quinoa Avocado Bowl</li>
+    <li>Friday: Beef Bean Chili Bowl</li>
+  </ul>
+  <p>Check your pantry first, then combine duplicate ingredients into one grocery list.</p>
+  <h2>Membership</h2>
+  <p>Members can browse community recipes and submit their own.</p>
+  <p><strong>Annual · $39.99 billed yearly</strong> (about $3.33/month)</p>
+  <p>Monthly · $5.99 billed monthly</p>
+  <p>14-day trial for eligible new members. Existing paid app customers keep full access.</p>
+  <form id="checkout">
+    <label>Test account token <input name="token" type="password" autocomplete="off" required></label>
+    <p>
+      <button class="button primary" name="plan" value="annual" disabled>Test annual checkout</button>
+      <button class="button" name="plan" value="monthly" disabled>Test monthly checkout</button>
+    </p>
+  </form>
+  <p id="checkout-status" role="status">Connect a test Worker to enable Stripe Checkout.</p>
+  <button id="community-open" class="button" disabled>Check community access</button>
+  <div id="community-results" aria-live="polite"></div>
+  <form id="community-submit" hidden>
+    <p><label>Recipe name <input name="recipe" required maxlength="100"></label></p>
+    <p><label>Main ingredient <input name="ingredient" required maxlength="100"></label></p>
+    <p><label>Instructions <textarea name="steps" required maxlength="1000"></textarea></label></p>
+    <p><label><input type="checkbox" name="consent" required> I agree to submit this recipe for community review.</label></p>
+    <button class="button primary">Submit recipe</button>
+  </form>
+  <p id="community-status" role="status"></p>
+</article>
+</main>
+<footer class="site-footer"><div class="shell">Washoku Plus is a NullRecords product.</div></footer>
+<script>
+const api = new URLSearchParams(location.search).get("api");
+const checkout = document.querySelector("#checkout");
+const checkoutStatus = document.querySelector("#checkout-status");
+const approvedTestApi = api && /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(api);
+if (approvedTestApi) {
+  const communityOpen = document.querySelector("#community-open");
+  const communityForm = document.querySelector("#community-submit");
+  const communityResults = document.querySelector("#community-results");
+  const communityStatus = document.querySelector("#community-status");
+  const communityToken = () => checkout.elements.token.value.trim();
+  let authorizedToken = "";
+  const resetCommunity = () => {
+    authorizedToken = "";
+    communityForm.hidden = true;
+    communityResults.replaceChildren();
+    communityStatus.textContent = "";
+  };
+  checkout.elements.token.addEventListener("input", resetCommunity);
+  communityOpen.disabled = false;
+  communityOpen.addEventListener("click", async () => {
+    resetCommunity();
+    const token = communityToken();
+    try {
+      const response = await fetch(api + "/api/v1/community/recipes", {
+        headers: {Authorization: "Bearer " + token}, cache: "no-store"
+      });
+      if (!response.ok) throw new Error(response.status === 401 || response.status === 403 ? "Community recipes require an active membership." : "Couldn’t load community recipes.");
+      const data = await response.json();
+      if (token !== communityToken()) return;
+      for (const recipe of data.recipes) {
+        const p = document.createElement("p");
+        p.textContent = recipe.name;
+        communityResults.append(p);
+      }
+      authorizedToken = token;
+      communityForm.hidden = false;
+      communityStatus.textContent = data.recipes.length ? "" : "No community recipes yet.";
+    } catch (error) { communityStatus.textContent = error.message; }
+  });
+  communityForm.addEventListener("submit", async event => {
+    event.preventDefault();
+    if (!authorizedToken || authorizedToken !== communityToken()) return;
+    const fields = new FormData(communityForm);
+    try {
+      const response = await fetch(api + "/api/v1/community/recipes", {
+        method: "POST",
+        headers: {Authorization: "Bearer " + authorizedToken, "Content-Type": "application/json"},
+        body: JSON.stringify({
+          name: fields.get("recipe"), cuisine:"Japanese", mealType:"Dinner",
+          ingredients:[{name:fields.get("ingredient"), category:"Vegetable"}],
+          steps:[fields.get("steps")], publishConsent:fields.has("consent"), consentVersion:"community-v1"
+        })
+      });
+      if (response.status === 401 || response.status === 403) resetCommunity();
+      if (!response.ok) throw new Error((await response.json()).error?.message || "Couldn’t submit the recipe.");
+      communityForm.reset();
+      communityStatus.textContent = "Recipe submitted for review.";
+    } catch (error) { communityStatus.textContent = error.message; }
+  });
+  checkout.querySelectorAll("button").forEach(button => { button.disabled = false; });
+  checkoutStatus.textContent = "Use Stripe test cards only.";
+  checkout.addEventListener("submit", async event => {
+    event.preventDefault();
+    const headers = {Authorization: "Bearer " + checkout.elements.token.value.trim(), "Content-Type": "application/json"};
+    try {
+      const response = await fetch(api + "/api/v1/membership/checkout", {
+        method: "POST", headers, body: JSON.stringify({plan: event.submitter.value})
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(typeof data.error === "string" ? data.error : "Checkout unavailable.");
+      if (new URL(data.url).origin !== "https://checkout.stripe.com") throw new Error("Unexpected checkout URL.");
+      location.assign(data.url);
+    } catch (error) {
+      checkoutStatus.textContent = error.message;
+    }
+  });
+}
+const titles = {
+  "beef-lettuce-wrap-rice-plate": "Beef Lettuce Wrap Rice Plate",
+  "chicken-cabbage-ginger-bowl": "Chicken Cabbage Ginger Bowl",
+  "black-bean-quinoa-avocado-bowl": "Black Bean Quinoa Avocado Bowl",
+  "bean-and-sweet-potato-bowl": "Bean and Sweet Potato Bowl",
+  "beef-bean-chili-bowl": "Beef Bean Chili Bowl"
+};
+const recipes = document.querySelector("#recipes");
+fetch("assets/data/recipe-drafts.json")
+  .then(response => {
+    if (!response.ok) throw new Error("Recipe catalog unavailable");
+    return response.json();
+  })
+  .then(data => {
+    recipes.replaceChildren();
+    for (const [id, title] of Object.entries(titles)) {
+      const recipe = data["recipe_" + id];
+      if (!recipe) continue;
+      const details = document.createElement("details");
+      const summary = document.createElement("summary");
+      summary.textContent = title;
+      const ingredients = document.createElement("p");
+      ingredients.textContent = recipe.ingredients.map(item => [item.displayQuantity, item.displayName].filter(Boolean).join(" ")).join(" · ");
+      const steps = document.createElement("ol");
+      for (const step of recipe.steps) {
+        const li = document.createElement("li");
+        li.textContent = step;
+        steps.append(li);
+      }
+      details.append(summary, ingredients, steps);
+      recipes.append(details);
+    }
+    if (!recipes.childElementCount) throw new Error("No preview recipes");
+  })
+  .catch(() => { recipes.textContent = "Preview recipes are temporarily unavailable."; });
+</script>
+</html>

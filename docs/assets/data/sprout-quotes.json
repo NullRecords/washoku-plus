@@ -1,0 +1,67 @@
+[
+  {
+    "id": "sprout_c4a5b388-4d98-494d-8ea0-a9fc7c315c89",
+    "text": "\"And in the end, what's more important, being right or being kind?\"  -- Ted Lasso",
+    "context": "general"
+  },
+  {
+    "id": "sprout_b677e84d-23e5-42cc-b5fd-5bc966ff93bd",
+    "text": "\"Taking on a challenge is a lot like riding a horse. If you're comfortable while you're doing it, you're probably doing it wrong.\"  --Ted Lasso",
+    "context": "general"
+  },
+  {
+    "id": "sprout_f45f9c07-8756-4f45-a080-d34f4b0cce47",
+    "text": "\"Be curious, not judgmental.\" --Ted Lasso",
+    "context": "general"
+  },
+  {
+    "id": "sprout_d5596b05-6c1a-49da-bb3b-e64877124093",
+    "text": "\"The journey of a thousand miles begins with a single step.\" – Lao Tzu (Ancient China)",
+    "context": "general"
+  },
+  {
+    "id": "sprout_7930e43c-e269-49f8-91d4-18e5c806781b",
+    "text": "\"You could not step twice into the same river.\" – Heraclitus (Ancient Greece)",
+    "context": "general"
+  },
+  {
+    "id": "sprout_9bd0c87e-7984-4a77-817d-254bf2028a58",
+    "text": "\"I know that I know nothing.\" – Socrates (Ancient Greece)",
+    "context": "general"
+  },
+  {
+    "id": "sprout_4fc7cda6-a0ec-4202-8842-3d3c008a36be",
+    "text": "\"Know thyself.\" – Socrates (Ancient Greece)",
+    "context": "general"
+  },
+  {
+    "id": "sprout_seed_1",
+    "text": "A steady day can begin with one simple, nourishing choice.",
+    "context": "morning"
+  },
+  {
+    "id": "sprout_seed_2",
+    "text": "Noticing what you ate is useful information, never a judgment.",
+    "context": "after-meal"
+  },
+  {
+    "id": "sprout_seed_3",
+    "text": "Let today be complete; tomorrow offers another gentle chance.",
+    "context": "evening"
+  },
+  {
+    "id": "sprout_seed_4",
+    "text": "A little planning makes room for calmer meals and an easier week.",
+    "context": "planning"
+  },
+  {
+    "id": "sprout_seed_5",
+    "text": "Small choices become a rhythm when they are kind enough to repeat.",
+    "context": "motivation"
+  },
+  {
+    "id": "sprout_seed_6",
+    "text": "Balance grows through practical choices, not perfect days.",
+    "context": "general"
+  }
+]
