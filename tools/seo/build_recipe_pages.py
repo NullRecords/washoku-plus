@@ -12,7 +12,7 @@ Output (under docs/, served by GitHub Pages):
   docs/sitemap.xml               existing URLs kept, recipe URLs added, lastmod everywhere
 
 Stdlib only. Usage:
-  python3 tools/seo/build_recipe_pages.py [--catalog "~/Projects/Washoku Plus/WashokuPlus"]
+  python3 tools/seo/build_recipe_pages.py [--catalog "~/Projects/NullRecords/Washoku Plus/WashokuPlus"]
 WASHOKU_CATALOG_ROOT is honoured when --catalog is not given. Re-run it after the
 app's catalog changes, then commit docs/recipes and docs/sitemap.xml.
 """
@@ -521,7 +521,7 @@ def update_sitemap(recipes: list[dict]) -> int:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--catalog", default=os.environ.get("WASHOKU_CATALOG_ROOT") or "~/Projects/Washoku Plus/WashokuPlus")
+    ap.add_argument("--catalog", default=os.environ.get("WASHOKU_CATALOG_ROOT") or "~/Projects/NullRecords/Washoku Plus/WashokuPlus")
     args = ap.parse_args()
     catalog = Path(os.path.expanduser(args.catalog))
     if not (catalog / "Resources" / "recipe-drafts.json").exists():
