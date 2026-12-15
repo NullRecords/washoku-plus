@@ -5,7 +5,9 @@
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-FORGEWEB_SCRIPT="$ROOT_DIR/ForgeWeb/ops/startup.sh"
+# The shared ForgeWeb this site is checked out in (ForgeWeb/sites/<this repo>)
+FORGEWEB_DIR="${FORGEWEB_DIR:-$(cd "$ROOT_DIR/../.." && pwd)}"
+FORGEWEB_SCRIPT="$FORGEWEB_DIR/ops/startup.sh"
 SOCIAL_GENERATOR="$ROOT_DIR/docs/tools/generate_shorts_pack.py"
 SOCIAL_PUBLISHER="$ROOT_DIR/docs/tools/publish_social_content.py"
 SOCIAL_OUTBOX="$ROOT_DIR/automation/social/outbox"
@@ -167,7 +169,7 @@ run_forgeweb() {
   fi
   local subcommand="${1:-start}"
   shift || true
-  (cd "$ROOT_DIR/ForgeWeb" && bash "$FORGEWEB_SCRIPT" "$subcommand" "$@")
+  (cd "$FORGEWEB_DIR" && bash "$FORGEWEB_SCRIPT" "$subcommand" "$@")
 }
 
 main() {
