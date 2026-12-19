@@ -16,32 +16,18 @@ Static GitHub Pages marketing site starter for Washoku Plus.
 
 ## ForgeWeb
 
-ForgeWeb is configured as a git submodule at `ForgeWeb/` so it can be used to manage content and deployment workflows while staying version-pinned in this repository.
-
-Initialize/update the submodule after cloning this repo:
+ForgeWeb is not part of this repo. One shared ForgeWeb (`Buildly-Marketplace/ForgeWeb`) manages several sites: check this repo out in its `sites/` folder, start it, and choose Washoku Plus in the admin.
 
 ```bash
-git submodule update --init --recursive
-cd ForgeWeb
-./start.sh
+ops/startup.sh forgeweb start
 ```
 
-Then use ForgeWeb to maintain the static pages and guide content.
-
-When using ForgeWeb prompts/scripts that mention `website/`, map that to `docs/` in this repository.
-
-If ForgeWeb updates are needed:
-
-```bash
-git submodule update --remote ForgeWeb
-git add ForgeWeb
-git commit -m "chore: update ForgeWeb submodule"
-```
+Set `FORGEWEB_DIR` if ForgeWeb is somewhere else. ForgeWeb edits the pages in `docs/`.
 
 ## Deploy, Test, and Manage Content
 
 - Deploy: push to `main`; GitHub Pages publishes from `/docs`.
-- Test: run your content/build checks in `ForgeWeb/` before pushing.
+- Test: preview the site in ForgeWeb before pushing.
 - Manage content: edit site files under `docs/` and use ForgeWeb tooling to streamline updates.
 
 ## Notes
